@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Budi Lafken Mapu · Catálogo de Tours Comunitarios</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+            color: #000000;
+        }
+        h1, h2, h3, .logo-text, .btn-primary, .btn-outline, .tour-card h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* Header estilo coherente */
+        header {
+            background: #ffffff;
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 2px solid #000000;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .logo h1 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #000000;
+        }
+        .logo p {
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            color: #333;
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #000000;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: 0.2s;
+            font-family: 'Inter', sans-serif;
+            border-bottom: 1px solid transparent;
+        }
+        .nav-links a:hover {
+            border-bottom: 1px solid #000;
+        }
+        .btn-primary {
+            background: transparent;
+            border: 2px solid #000000;
+            padding: 12px 28px;
+            border-radius: 40px;
+            color: #000000;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-block;
+            text-decoration: none;
+            text-align: center;
+        }
+        .btn-primary:hover {
+            background: #f0f0f0;
+            transform: translateY(-1px);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #000000;
+            padding: 10px 28px;
+            border-radius: 40px;
+            color: #000000;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
+            display: inline-block;
+        }
+        .btn-outline:hover {
+            background: #f0f0f0;
+        }
+        .page-header {
+            padding: 60px 0 30px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .page-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+        }
+        .page-header p {
+            font-size: 1.2rem;
+            color: #2c2c2c;
+        }
+        /* Grid de tours estilo proyectos */
+        .tours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 40px;
+            margin: 50px 0;
+        }
+        .tour-card {
+            background: #ffffff;
+            border-radius: 32px;
+            overflow: hidden;
+            border: 1px solid #d4d4d4;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.03);
+            transition: all 0.2s ease;
+        }
+        .tour-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+        }
+        .tour-img {
+            height: 220px;
+            background-color: #f2f2f2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #2c2c2c;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .tour-content {
+            padding: 24px 24px 32px;
+        }
+        .tour-content h3 {
+            font-size: 1.7rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .tour-meta {
+            display: flex;
+            gap: 18px;
+            margin: 16px 0;
+            font-size: 0.85rem;
+            color: #3a3a3a;
+            border-top: 1px solid #ececec;
+            padding-top: 12px;
+        }
+        .tour-meta i {
+            margin-right: 6px;
+        }
+        .tour-description {
+            margin: 16px 0;
+            line-height: 1.5;
+            color: #1e1e1e;
+        }
+        .tour-price {
+            font-weight: 800;
+            font-size: 1.3rem;
+            margin: 20px 0 12px;
+            font-family: 'Playfair Display', serif;
+        }
+        .btn-small {
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            border-width: 1.5px;
+        }
+        /* política y simbolismo */
+        .info-pages {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 32px;
+            margin: 60px 0 40px;
+            padding: 40px 0;
+            border-top: 1px solid #ddd;
+            border-bottom: 1px solid #ddd;
+        }
+        .info-card {
+            flex: 1;
+            min-width: 260px;
+            background: #ffffff;
+            border: 1px solid #cccccc;
+            border-radius: 28px;
+            padding: 28px 24px;
+            text-align: center;
+        }
+        .info-card i {
+            font-size: 2.2rem;
+            margin-bottom: 14px;
+        }
+        .info-card h3 {
+            margin-bottom: 14px;
+            font-size: 1.5rem;
+        }
+        footer {
+            background: #ffffff;
+            color: #000000;
+            padding: 48px 24px 24px;
+            border-top: 2px solid #000000;
+            margin-top: 20px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .footer-col a, .footer-col p {
+            color: #1f1f1f;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid #aaa;
+            margin-top: 40px;
+        }
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+            .page-header h1 {
+                font-size: 2rem;
+            }
+        }
+        .badge {
+            background: #fff;
+            border: 1px solid black;
+            border-radius: 60px;
+            padding: 4px 14px;
+            font-size: 0.7rem;
+            display: inline-block;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="navbar">
+        <div class="logo">
+            <h1>Budi Lafken Mapu</h1>
+            <p>turismo comunitario · catálogo de rutas</p>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">← Inicio</a></li>
+          <!--  <li><a href="index.html#productos">Productos</a></li>-->
+            <li><a href="#politica-cancelacion">Política</a></li>
+           <!--<li><a href="#simbolismo">Simbolismo</a></li>--> 
+            <li><a href="index.html#contacto">Contacto</a></li>
+        </ul>
+    </div>
+</header>
+
+<main>
+    <div class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-map"></i> Catálogo de Tours</h1>
+            <p>8 experiencias únicas para conectar con la cosmovisión Lafkenche y la naturaleza del lago Budi.</p>
+            <div style="margin-top: 20px;">
+                <span class="badge"><i class="fas fa-leaf"></i> Turismo responsable</span>
+                <span class="badge"><i class="fas fa-hand-sparkles"></i> Guías locales</span>
+                <span class="badge"><i class="fas fa-tree"></i> Conservación</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Grid de 8 tours (igual al mapa del sitio: TOUR 1 a TOUR 8) -->
+        <div class="tours-grid" id="toursContainer">
+            <!-- Los tours se generarán con JavaScript pero también estático como respaldo, se llenan dinámicamente -->
+        </div>
+    </div>
+
+    <!-- Secciones: Política de Cancelación y Simbolismo (exigidas en el mapa del sitio) -->
+    <div class="container" id="politica-cancelacion">
+        <div class="info-pages">
+            <div class="info-card">
+                <i class="fas fa-ban"></i>
+                <h3>Política de Cancelación</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam in dui mauris. Vivamus hendrerit arcu sed erat molestie vehicula. Sed auctor neque eu tellus rhoncus ut eleifend nibh porttitor. Nuestros tours comunitarios requieren confirmación con al menos 48 hrs de anticipación. Cancelaciones hasta 24 hrs antes: 80% de reembolso. Por condiciones climáticas extremas se reprograma sin costo. ¡Valoramos tu responsabilidad con el territorio!</p>
+                <small style="display: block; margin-top: 14px;">📋 *Aplica para todas las experiencias del catálogo.</small>
+            </div>
+            <div class="info-card" id="simbolismo">
+                <i class="fas fa-feather-alt"></i>
+                <h3>Simbolismo Lafkenche</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. El <strong>Lafkenmapu</strong> (territorio del mar) es regido por el Ngenmapu y la memoria de los antepasados. El <strong>Rewe</strong> como conexión cósmica, el <strong>Kultrún</strong> como latido de la tierra. Cada tour integra símbolos: la piedra, el viento, el canto de aves como guías. Respetamos el <em>Admapu</em> (norma ancestral). Al visitar el Budi, te invitamos a escuchar con el corazón.</p>
+                <div style="margin-top: 16px;"><i class="fas fa-dove"></i> <i class="fas fa-water"></i> <i class="fas fa-mountain"></i></div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>Budi Lafken Mapu</h4>
+            <p>Colectivo de turismo comunitario · Lago Budi, Araucanía.</p>
+            <p><i class="fas fa-envelope"></i> tours@budilafkenmapu.cl</p>
+        </div>
+        <div class="footer-col">
+            <h4>Explora</h4>
+            <a href="index.html">Home</a>
+            <a href="#politica-cancelacion">Política de Cancelación</a>
+            <a href="#simbolismo">Simbolismo</a>
+            <a href="index.html#contacto">Ubicación</a>
+        </div>
+        <div class="footer-col">
+            <h4>Legado</h4>
+            <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Cada tour aporta al fondo de desarrollo comunitario.</p>
+        </div>
+    </div>
+    <div class="copyright">
+        © 2026 Budi Lafken Mapu · Catálogo de Experiencias | Diseño mockup one-page + proyectos
+    </div>
+</footer>
+
+<script>
+    // 8 tours completos con lorem ipsum y datos realistas
+    const toursData = [
+        {
+            nombre: "Tour 1 · Navegación del Budi",
+            duracion: "3 horas",
+            grupo: "Máx 8 personas",
+            icono: "⛵",
+            descripcion: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Navegamos en botes tradicionales por el lago salado, observando cisnes de cuello negro y flamencos. Relatos del Ngen Mapu y la formación del humedal.",
+            precio: "$35.000 CLP"
+        },
+        {
+            nombre: "Tour 2 · Trekking al Mirador Lafkenche",
+            duracion: "4 horas",
+            grupo: "Máx 12 personas",
+            icono: "🥾",
+            descripcion: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ascenso suave hacia la colina sagrada. Panorámica 360° del lago, el Océano Pacífico y bosques nativos. Charla interpretativa de flora medicinal.",
+            precio: "$28.000 CLP"
+        },
+        {
+            nombre: "Tour 3 · Ceremonia del Rewe",
+            duracion: "2.5 horas",
+            grupo: "Máx 10 personas",
+            icono: "🌿",
+            descripcion: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Encuentro espiritual guiado por Kimche de la comunidad. Limpia de energías, ofrenda a la tierra y aprendizaje del simbolismo del Rewe.",
+            precio: "$42.000 CLP"
+        },
+        {
+            nombre: "Tour 4 · Taller de Alfarería y Greda",
+            duracion: "3 horas",
+            grupo: "Máx 8 personas",
+            icono: "🏺",
+            descripcion: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aprende técnicas ancestrales de modelado en greda con artesanas locales. Creación de tu propia pieza con motivos lafkenche.",
+            precio: "$30.000 CLP"
+        },
+        {
+            nombre: "Tour 5 · Gastronomía del Budi",
+            duracion: "4 horas",
+            grupo: "Máx 12 personas",
+            icono: "🍲",
+            descripcion: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cocina típica: elaboración de catutos, chapalele, pescado fresco del lago y merkén ahumado. Incluye degustación y recetario.",
+            precio: "$45.000 CLP"
+        },
+        {
+            nombre: "Tour 6 · Avistamiento de Aves",
+            duracion: "3 horas",
+            grupo: "Máx 10 personas",
+            icono: "🦆",
+            descripcion: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Recorrido por humedales con binoculares. Registro de más de 40 especies: huala, garza cuca, tagua y el majestuoso cisne de cuello negro.",
+            precio: "$32.000 CLP"
+        },
+        {
+            nombre: "Tour 7 · Sendero Arrayanes y Cascada",
+            duracion: "5 horas",
+            grupo: "Máx 10 personas",
+            icono: "🌳",
+            descripcion: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Bosque nativo de arrayanes, lingue y coigüe. Cascada escondida y piscinas naturales. Ideal para fotografía y conexión silvestre.",
+            precio: "$38.000 CLP"
+        },
+        {
+            nombre: "Tour 8 · Noche de Cuentos y Fogón",
+            duracion: "2.5 horas",
+            grupo: "Máx 15 personas",
+            icono: "✨",
+            descripcion: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Velada junto al fogón con Epew (relatos ancestrales), observación de estrellas y degustación de tortillas de rescoldo. Música tradicional.",
+            precio: "$25.000 CLP"
+        }
+    ];
+
+    const container = document.getElementById('toursContainer');
+    if(container) {
+        toursData.forEach(tour => {
+            const card = document.createElement('div');
+            card.className = 'tour-card';
+            card.innerHTML = `
+                <div class="tour-img">
+                    <i class="fas fa-mountain-sun" style="font-size: 3rem;"></i> <span style="margin-left: 10px; font-size:1.8rem;">${tour.icono}</span>
+                </div>
+                <div class="tour-content">
+                    <h3>${tour.nombre}</h3>
+                    <div class="tour-meta">
+                        <span><i class="far fa-clock"></i> ${tour.duracion}</span>
+                        <span><i class="fas fa-users"></i> ${tour.grupo}</span>
+                    </div>
+                    <p class="tour-description">${tour.descripcion}</p>
+                    <div class="tour-price">${tour.precio} <span style="font-size:0.9rem;">por persona</span></div>
+                    <a href="#" class="btn-outline btn-small reservar-simulacion"><i class="fab fa-whatsapp"></i> Consultar disponibilidad</a>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+
+        // Simulación de alerta en botones reserva
+        const botonesReserva = document.querySelectorAll('.reservar-simulacion');
+        botonesReserva.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert("📲 Enlace a WhatsApp comunitario (simulación). Contacto directo: +56 9 8765 4321 para reservar este tour.");
+            });
+        });
+    }
+
+    // smooth scroll a políticas y simbolismo desde el menú
+    document.querySelectorAll('.nav-links a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const hash = this.getAttribute('href');
+            if(hash && hash !== '#' && hash.startsWith('#')) {
+                const target = document.querySelector(hash);
+                if(target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>
