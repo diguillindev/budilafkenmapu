@@ -2,303 +2,548 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
-    <title>BUDI LAFKEN MAPU – Servicios y productos turísticos</title>
-    <!-- Aquí irán tus CSS y JS personalizados -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Budi Lafken Mapu · Turismo y Cultura Lafkenche</title>
+    <!-- Font Awesome Icons (v6) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: limpieza tipográfica -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+            color: #000000;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, .logo-text, .nav-links a, .btn-primary, .btn-outline, .tour-card h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* Header fijo con borde negro */
+        header {
+            background: #ffffff;
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 2px solid #000000;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .logo h1 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #000000;
+        }
+        .logo p {
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            color: #333;
+            font-family: 'Inter', sans-serif;
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #000000;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: 0.2s;
+            font-family: 'Inter', sans-serif;
+            border-bottom: 1px solid transparent;
+        }
+        .nav-links a:hover {
+            border-bottom: 1px solid #000;
+        }
+        /* Botones blanco/negro */
+        .btn-primary {
+            background: transparent;
+            border: 2px solid #000000;
+            padding: 12px 28px;
+            border-radius: 40px;
+            color: #000000;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-block;
+            text-decoration: none;
+            text-align: center;
+            font-family: 'Inter', sans-serif;
+        }
+        .btn-primary:hover {
+            background: #f0f0f0;
+            transform: translateY(-1px);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #000000;
+            padding: 10px 28px;
+            border-radius: 40px;
+            color: #000000;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
+            display: inline-block;
+        }
+        .btn-outline:hover {
+            background: #f0f0f0;
+        }
+        section {
+            padding: 70px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .section-title {
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            text-align: center;
+            color: #000000;
+            letter-spacing: -0.3px;
+        }
+        .section-sub {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #2c2c2c;
+            margin-bottom: 48px;
+        }
+        /* Hero */
+        .hero {
+            background: #ffffff;
+            padding: 100px 24px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            font-weight: 800;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 640px;
+            margin: 0 auto 32px;
+            color: #2c2c2c;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        /* Reseña, misión/visión */
+        .reseña-texto, .mv-container {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        .mv-grid {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .mv-card {
+            background: #ffffff;
+            border: 1px solid #d4d4d4;
+            border-radius: 32px;
+            padding: 32px 28px;
+            flex: 1;
+            min-width: 240px;
+            text-align: center;
+        }
+        .mv-card i {
+            font-size: 2.4rem;
+            margin-bottom: 16px;
+            color: #000;
+        }
+        /* Productos: 10 cards estilo portafolio (simulando tours locales) */
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 32px;
+            margin: 40px 0;
+        }
+        .producto-card {
+            background: #ffffff;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid #d4d4d4;
+            text-align: center;
+            padding: 0 0 24px;
+            transition: 0.2s;
+        }
+        .producto-img {
+            height: 180px;
+            background-color: #f2f2f2;
+            background-size: cover;
+            background-position: center;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4f4f4f;
+            font-weight: 500;
+        }
+        .producto-card h3 {
+            margin: 20px 0 10px;
+            font-size: 1.4rem;
+        }
+        .producto-card p {
+            padding: 0 16px;
+            color: #2a2a2a;
+        }
+        /* Banner catálogo tour */
+        .banner-catalogo {
+            background: #ffffff;
+            border: 2px solid #000000;
+            border-radius: 32px;
+            padding: 50px 30px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        /* Redes sociales simple */
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        .social-icons a {
+            color: #000;
+            font-size: 2.5rem;
+            transition: 0.2s;
+            border: 1px solid #ccc;
+            border-radius: 60px;
+            padding: 12px;
+            width: 70px;
+            text-align: center;
+            background: #fff;
+        }
+        .social-icons a:hover {
+            background: #f5f5f5;
+            transform: scale(1.02);
+        }
+        /* Contacto + Mapa */
+        .contacto-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            align-items: center;
+        }
+        .mapa {
+            flex: 1.5;
+            border-radius: 24px;
+            overflow: hidden;
+            height: 320px;
+            border: 2px solid #000000;
+        }
+        .info-contacto {
+            flex: 1;
+            background: #ffffff;
+            padding: 28px;
+            border-radius: 28px;
+            border: 1px solid #cccccc;
+        }
+        footer {
+            background: #ffffff;
+            color: #000000;
+            padding: 48px 24px 24px;
+            border-top: 2px solid #000000;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid #aaa;
+            margin-top: 40px;
+        }
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            section {
+                padding: 50px 0;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+        .img-mockup-text {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #2c2c2c;
+        }
+        /* Estilo adicional para enlaces activos */
+        .nav-links a.active {
+            border-bottom: 2px solid #000;
+            font-weight: 700;
+        }
+    </style>
 </head>
 <body>
 
-<!-- ==================== HEADER ==================== -->
-<header id="header" class="header">
-    <div class="header-wrapper">
-        <div id="masthead" class="header-main show-logo-center">
-            <div class="header-inner flex-row container logo-center">
-                <div id="logo" class="flex-col logo">
-                    <a href="index.html" title="BUDI LAFKEN MAPU">
-                        <img width="200" height="65" src="https://web.archive.org/web/20230401112816im_/https://budilafkenmapu.cl/wp-content/uploads/2019/05/Logo-Budi-Lafken-Mapu.jpg" alt="BUDI LAFKEN MAPU">
-                    </a>
-                </div>
-                <div class="flex-col hide-for-medium flex-right">
-                    <ul class="header-nav nav nav-right">
-                        <li><a href="index.html">Inicio</a></li>
-                        <li><a href="bienvenidos.html">Bienvenidos</a></li>
-                        <li><a href="circuitos.html">Circuitos</a></li>
-                        <li><a href="quienessomos.html">Quienes somos</a></li>
-                        <li><a href="catalogo.html">Catálogo</a></li>
-                    </ul>
-                </div>
-            </div>
+<header>
+    <div class="navbar">
+        <div class="logo">
+            <h1>Budi Lafken Mapu</h1>
+            <p>turismo con raíz lafkenche · territorio y mar</p>
         </div>
+        <ul class="nav-links">
+            <li><a href="#inicio" class="nav-link">Inicio</a></li>
+            <li><a href="#reseña" class="nav-link">Reseña</a></li>
+            <li><a href="#mision-vision" class="nav-link">Misión / Visión</a></li>
+            <li><a href="#productos" class="nav-link">Productos</a></li>
+            <li><a href="#acceso-catalogo" class="nav-link">Catálogo Tour</a></li>
+            <li><a href="#redes" class="nav-link">Redes</a></li>
+            <li><a href="#contacto" class="nav-link">Contacto</a></li>
+            <li><a href="catalogo-tours.html" target="_blank"><i class="fas fa-compass"></i> Tours</a></li>
+        </ul>
     </div>
 </header>
 
-<!-- ==================== MENÚ LATERAL (MOBILE) ==================== -->
-<div id="main-menu" class="mobile-sidebar">
-    <div class="sidebar-menu">
-        <ul class="nav nav-sidebar nav-vertical">
-            <li><a href="https://budilafkenmapu.cl/elementor-18/">Bienvenidos</a></li>
-            <li class="menu-item-has-children">
-                <a href="https://budilafkenmapu.cl/circuitos/">Circuitos</a>
-                <ul class="children">
-                    <li><a href="https://budilafkenmapu.cl/pilwa-del-budi/">PILWA DEL BUDI</a></li>
-                    <li><a href="https://budilafkenmapu.cl/sonidos-de-mar/">SONIDOS DE MAR</a></li>
-                    <li><a href="https://budilafkenmapu.cl/descubre-la-costa/">DESCUBRE LA COSTA</a></li>
-                </ul>
-            </li>
-            <li><a href="https://budilafkenmapu.cl/quienes-somos/">Quienes somos</a></li>
-            <li><a href="https://budilafkenmapu.cl/elements/pages/portfolio/">Catálogo</a></li>
-        </ul>
-    </div>
-</div>
-
-<!-- ==================== CONTENIDO PRINCIPAL ==================== -->
-<main id="main">
-
-    <!-- SLIDER PRINCIPAL (MÚLTIPLES BANNERS) -->
-    <div class="slider-wrapper relative" id="slider-1280947416">
-        <div class="slider slider-nav-circle slider-nav-large" data-flickity-options='{"autoPlay":6000}'>
-            
-            <!-- Slide 1: Bienvenido al sur -->
-            <div class="banner has-hover" id="banner-906151234">
-                <div class="banner-inner fill">
-                    <div class="banner-bg fill">
-                        <div class="bg fill bg-fill" style="background-image: url('images/Budilafken-Mapu-web-2022-3.jpg'); background-position: 0% 42%;"></div>
-                    </div>
-                    <div class="banner-layers container">
-                        <div class="text-box banner-layer x50 y90 text-center">
-                            <div class="text dark">
-                                <div class="text-inner">
-                                    <h1><strong>BIENVENIDO AL SUR</strong></h1>
-                                    <p><strong>Rutas turísticas asociadas a emprendedores de los rubros de alojamientos, gastronomía, cosmovisión Mapuche, avistamiento de aves, turismo fluvial por el lago budi e isla llepo.</strong></p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<main>
+    <!-- CABECERA / HERO -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <h1>Descubre la esencia del Lafkenmapu</h1>
+            <p>Senderismo, tradición mapuche-lafkenche, gastronomía ancestral y aventura sustentable en la comuna de Puerto Budi.</p>
+            <div class="hero-buttons">
+                <a href="catalogo-tours.html" class="btn-primary"><i class="fas fa-hiking"></i> Ver Tours disponibles</a>
+                <a href="#contacto" class="btn-outline"><i class="fas fa-envelope"></i> Contactar comunidad</a>
             </div>
+        </div>
+    </section>
 
-            <!-- Slide 2: Gastronomía local -->
-            <div class="banner has-hover" id="banner-1744423621">
-                <div class="banner-inner fill">
-                    <div class="banner-bg fill">
-                        <div class="bg fill bg-fill" style="background-image: url('https://web.archive.org/web/20230128132005im_/https://budilafkenmapu.cl/wp-content/uploads/2022/08/Budilafken-Mapu-web-2022-9.jpg');"></div>
-                    </div>
-                    <div class="banner-layers container">
-                        <div class="text-box banner-layer x100 y50 text-center" style="background-color: rgba(0,159,224,0.86); padding:30px;">
-                            <div class="text dark">
-                                <div class="text-inner">
-                                    <h2><strong>gastronomía local</strong></h2>
-                                    <h2>Disfruta en familia</h2>
-                                    <p><strong>Conoce nuestras rutas disponibles para esta temporada.</strong></p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    <!-- RESEÑA -->
+    <section id="reseña">
+        <div class="container">
+            <h2 class="section-title">Budi Lafken Mapu · Territorio Sagrado</h2>
+            <div class="reseña-texto">
+                <p>Ubicado en la ribera sur del lago Budi, en la Región de La Araucanía, nuestro territorio es un refugio de biodiversidad y cultura Lafkenche (gente del mar). Aquí convergen el lago salado, humedales y bosques nativos, custodiados por comunidades mapuche que abren sus puertas para compartir su cosmovisión, medicina natural, artesanía y relatos ancestrales. Budi Lafken Mapu nace como un colectivo de turismo comunitario, promoviendo el respeto profundo por la naturaleza y el intercambio cultural genuino.</p>
             </div>
+        </div>
+    </section>
 
-            <!-- Slide 3: Operador turístico Mapuche Lafkenche -->
-            <div class="banner has-hover" id="banner-1989012617">
-                <div class="banner-inner fill">
-                    <div class="banner-bg fill">
-                        <div class="bg fill bg-fill" style="background-image: url('https://web.archive.org/web/20230128132005im_/https://budilafkenmapu.cl/wp-content/uploads/2022/08/Budilafken-Mapu-web-2022-1.jpg'); background-position: 56% 100%;"></div>
-                    </div>
-                    <div class="banner-layers container">
-                        <div class="text-box banner-layer x50 y50 text-center">
-                            <div class="text dark">
-                                <div class="text-inner">
-                                    <img src="https://web.archive.org/web/20230128132005im_/https://budilafkenmapu.cl/wp-content/uploads/2019/05/LOGO-TRANSPARENTE-300x300.png" alt="Logo" width="300">
-                                    <h2><strong>OPERADOR TURISTICO</strong></h2>
-                                    <h2><strong>MAPUCHE LAFKENCHE</strong></h2>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+    <!-- MISIÓN / VISIÓN -->
+    <section id="mision-vision">
+        <div class="container">
+            <h2 class="section-title">Nuestra Esencia</h2>
+            <div class="mv-grid">
+                <div class="mv-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Misión</h3>
+                    <p>Fortalecer el turismo sostenible de base comunitaria, resguardando el patrimonio natural y cultural Lafkenche, generando beneficios equitativos para las familias locales y ofreciendo experiencias transformadoras que conecten al visitante con la madre tierra.</p>
+                </div>
+                <div class="mv-card">
+                    <i class="fas fa-eye"></i>
+                    <h3>Visión</h3>
+                    <p>Ser un referente internacional de turismo indígena responsable, donde el territorio del Budi sea reconocido como un modelo de conservación biocultural, con jóvenes líderes protagonistas y alianzas que aseguren la pervivencia de sus tradiciones.</p>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- SECCIÓN: Conoce nuestra cultura (con botón) -->
-    <div class="banner has-hover" id="banner-401699624">
-        <div class="banner-inner fill">
-            <div class="banner-bg fill">
-                <div class="bg fill bg-fill" style="background-image: url('https://web.archive.org/web/20230128132005im_/https://budilafkenmapu.cl/wp-content/uploads/2019/07/0002.png'); background-position: 77% 35%;"></div>
-                <div class="overlay" style="background-color: rgba(0,0,0,0.22);"></div>
+    <!-- PRODUCTOS (10 CARDS) - se muestran experiencias destacadas -->
+    <section id="productos">
+        <div class="container">
+            <h2 class="section-title">Experiencias Auténticas</h2>
+            <p class="section-sub">Conoce nuestras actividades más representativas, guiadas por anfitriones locales.</p>
+            <div class="productos-grid" id="productosGrid">
+                <!-- 10 cards generadas dinámicamente con datos representativos -->
             </div>
-            <div class="banner-layers container">
-                <div class="text-box banner-layer x0 y25 text-center">
-                    <div class="text dark">
-                        <div class="text-inner">
-                            <h2><strong>conoce nuestra cultura</strong></h2>
-                            <p><strong>Vive la experiencia de vivir la cultura Mapuche Lafkenche, ven a compartir y disfrutar de la identidad de la costa Araucania.</strong></p>
-                            <a href="https://budilafkenmapu.cl/circuitos/" class="button alert is-larger">RUTAS</a>
-                        </div>
-                    </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="catalogo-tours.html" class="btn-outline"><i class="fas fa-binoculars"></i> Explorar todas las rutas</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- BANNER ACCESO CATÁLOGO TOUR (destacado) -->
+    <section id="acceso-catalogo">
+        <div class="container">
+            <div class="banner-catalogo">
+                <i class="fas fa-map-marked-alt" style="font-size: 3rem; margin-bottom: 12px; display: inline-block;"></i>
+                <h2 style="font-size: 2rem;">🌿 Catálogo de Tours Comunitarios</h2>
+                <p style="max-width: 700px; margin: 16px auto;">Navega por todas nuestras travesías: navegación en el lago Budi, trekking al Mirador Lafkenche, ceremonia de rewe, talleres de ruka, avistamiento de aves y mucho más. ¡Cada tour fortalece la economía local!</p>
+                <a href="catalogo-tours.html" class="btn-primary" style="margin-top: 12px;"><i class="fas fa-ticket-alt"></i> Ir al catálogo completo →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- REDES SOCIALES (íconos y llamado) -->
+    <section id="redes">
+        <div class="container">
+            <h2 class="section-title">Conecta con la Comunidad</h2>
+            <p class="section-sub">Síguenos en redes y sé parte del movimiento de turismo regenerativo.</p>
+            <div class="social-icons">
+                <a href="#" aria-label="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="WhatsApp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" aria-label="YouTube" target="_blank"><i class="fab fa-youtube"></i></a>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <p><i class="fas fa-hashtag"></i> #BudiLafkenMapu #TurismoConRaíz #Lafkenche</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO + MAPA UBICACIÓN -->
+    <section id="contacto">
+        <div class="container">
+            <h2 class="section-title">¿Dónde estamos?</h2>
+            <div class="contacto-wrapper">
+                <div class="mapa">
+                    <!-- Mapa real de Puerto Budi / Lago Budi, Chile (coordenadas aproximadas) -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3054.723703278242!2d-73.24062208461994!3d-39.14204567945832!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x961634b5b70c5b1f%3A0x3c8b8c6b8c2e8b0e!2sLago%20Budi!5e0!3m2!1ses!2scl!4v1698765432100!5m2!1ses!2scl" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <div class="info-contacto">
+                    <p><i class="fas fa-map-pin"></i> <strong>Territorio Budi</strong> · Sector Puerto Domínguez, comuna de Teodoro Schmidt, La Araucanía, Chile.</p>
+                    <p><i class="fas fa-phone-alt"></i> <strong>Reservas y consultas:</strong> +56 9 8765 4321 (coordinador comunitario)</p>
+                    <p><i class="fas fa-envelope"></i> <strong>Email:</strong> contacto@budilafkenmapu.cl</p>
+                    <p><i class="fas fa-clock"></i> <strong>Atención:</strong> Lunes a Domingo de 09:00 a 19:00 hrs</p>
+                    <a href="#" class="btn-primary" style="margin-top: 20px; display: inline-block;"><i class="fab fa-whatsapp"></i> Chat directo</a>
                 </div>
             </div>
         </div>
-    </div>
-
-    <!-- TÍTULO SECCIÓN PRODUCTOS -->
-    <div class="container section-title-container">
-        <h3 class="section-title section-title-center">PRODUCTOS EN NUESTRA TIENDA</h3>
-    </div>
-
-    <!-- PORTAFOLIO / CATÁLOGO DE PRODUCTOS -->
-    <div id="portfolio-1220460736" class="portfolio-element-wrapper">
-        <div class="row row-collapse row-grid" data-packery-options='{"itemSelector":".col","gutter":0}'>
-            
-            <!-- Producto 1: Bolso Pilwa -->
-            <div class="col grid-col-1 large-6 medium-12">
-                <div class="col-inner">
-                    <a href="https://budilafkenmapu.cl/featured_item/bolso-pilwa/" class="plain">
-                        <div class="portfolio-box box has-hover">
-                            <div class="box-image">
-                                <img width="888" height="800" src="https://web.archive.org/web/20230128132005im_/https://budilafkenmapu.cl/wp-content/uploads/2020/09/0004-1024x923.png" alt="Bolso Pilwa">
-                            </div>
-                            <div class="box-text text-center">
-                                <h6 class="portfolio-box-title">Bolso Pilwa</h6>
-                                <p class="portfolio-box-category">Pilwa</p>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Producto 2: Canasto Pilwa -->
-            <div class="col grid-col-1-2 large-6 medium-6">
-                <div class="col-inner">
-                    <a href="https://budilafkenmapu.cl/featured_item/canasto-pilwa/" class="plain">
-                        <div class="portfolio-box box has-hover">
-                            <div class="box-image">
-                                <img width="300" height="271" src="https://web.archive.org/web/20230128132005im_/https://budilafkenmapu.cl/wp-content/uploads/2020/09/00010-300x271.png" alt="Canasto Pilwa">
-                            </div>
-                            <div class="box-text text-center">
-                                <h6 class="portfolio-box-title">Canasto Pilwa</h6>
-                                <p class="portfolio-box-category">Pilwa</p>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Producto 3: Canasto Pilwa 2 -->
-            <div class="col grid-col-1-2 large-3 medium-6">
-                <div class="col-inner">
-                    <a href="https://budilafkenmapu.cl/featured_item/canasto-pilwa-2/" class="plain">
-                        <div class="portfolio-box box has-hover">
-                            <div class="box-image">
-                                <img width="150" height="150" src="https://web.archive.org/web/20230128132005im_/https://budilafkenmapu.cl/wp-content/uploads/2020/09/0009-150x150.png" alt="Canasto Pilwa 2">
-                            </div>
-                            <div class="box-text text-center">
-                                <h6 class="portfolio-box-title">Canasto Pilwa 2</h6>
-                                <p class="portfolio-box-category">Pilwa</p>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Producto 4: Mini Pilwa -->
-            <div class="col grid-col-1-2 large-3 medium-6">
-                <div class="col-inner">
-                    <a href="https://budilafkenmapu.cl/featured_item/mini-pilwa/" class="plain">
-                        <div class="portfolio-box box has-hover">
-                            <div class="box-image">
-                                <img width="150" height="150" src="https://web.archive.org/web/20230128132005im_/https://budilafkenmapu.cl/wp-content/uploads/2020/09/0005-150x150.png" alt="Mini Pilwa">
-                            </div>
-                            <div class="box-text text-center">
-                                <h6 class="portfolio-box-title">Mini Pilwa</h6>
-                                <p class="portfolio-box-category">Pilwa</p>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- SECCIÓN: Tienda y Oficina de Información Turística -->
-    <div class="banner has-hover" id="banner-821683014">
-        <div class="banner-inner fill">
-            <div class="banner-bg fill">
-                <div class="overlay" style="background-color: rgba(0,0,0,0.3);"></div>
-            </div>
-            <div class="banner-layers container">
-                <div class="text-box banner-layer x50 y10 text-center">
-                    <div class="text dark">
-                        <div class="text-inner">
-                            <p>Conoce nuestra…</p>
-                            <h2><strong>Tienda y Oficina de Información Turística</strong></h2>
-                            <p>La tienda esta localizada en el Centro Gastronómico, sector Caleta el Huilque, Puerto Saavedra. Se especializa en actividades y atractivos vinculados a las comunidades Mapuche/Lafquenche del sector y provee servicios complementarios a la oferta turística del territorio con guías hablantes de Mapudungun, pequeños artesanos y productores locales.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="text-box banner-layer x50 y90 text-center">
-                    <div class="img has-hover">
-                        <img width="2000" height="1300" src="https://web.archive.org/web/20230128132005im_/https://budilafkenmapu.cl/wp-content/uploads/2022/08/Budilafken-Mapu-web-2022-9.jpg" alt="Tienda física">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- SECCIÓN CONTACTO + FORMULARIO -->
-    <div class="banner has-hover" id="banner-1293224266">
-        <div class="banner-inner fill">
-            <div class="banner-bg fill">
-                <div class="bg fill bg-fill" style="background-image: url('https://web.archive.org/web/20230128132005im_/https://budilafkenmapu.cl/wp-content/uploads/2022/08/Budilafken-Mapu-web-2022-10-889x800.jpg');"></div>
-                <div class="overlay" style="background-color: rgba(0,0,0,0.63);"></div>
-            </div>
-            <div class="banner-layers container">
-                <div class="text-box banner-layer x50 y5 text-center">
-                    <div class="text dark">
-                        <div class="text-inner">
-                            <h3>CONTACTANOS</h3>
-                            <h1>+569 9770 3952</h1>
-                            <h4>contacto@budilafkenmapu.cl</h4>
-                            <!-- Formulario de contacto (estructura sin JS) -->
-                            <form action="#" method="post">
-                                <p><label>Nombre (requerido)<br><input type="text" name="your-name" required></label></p>
-                                <p><label>Email (requerido)<br><input type="email" name="your-email" required></label></p>
-                                <p><label>Asunto<br><input type="text" name="your-subject"></label></p>
-                                <p><label>Mensaje<br><textarea name="your-message" rows="5"></textarea></label></p>
-                                <p><input type="submit" value="enviar"></p>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- MAPA DE GOOGLE MAPS (iframe) -->
-    <div class="google-maps">
-        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d12438.286299960158!2d-73.4018162!3d-38.7964548!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xe7737015c7a1ab8c!2sBudi%20Lafken%20Mapu!5e0!3m2!1ses!2scl!4v1602893105524!5m2!1ses!2scl" width="1900" height="400" frameborder="0" allowfullscreen></iframe>
-    </div>
-
+    </section>
 </main>
 
-<!-- ==================== FOOTER ==================== -->
-<footer id="footer" class="footer-wrapper">
-    <div class="absolute-footer light text-center">
-        <div class="container">
-            <div class="footer-primary">
-                <ul class="links footer-nav">
-                    <li><a href="https://budilafkenmapu.cl/elementor-18/">Bienvenidos</a></li>
-                    <li><a href="https://budilafkenmapu.cl/circuitos/">Circuitos</a></li>
-                    <li><a href="https://budilafkenmapu.cl/quienes-somos/">Quienes somos</a></li>
-                    <li><a href="https://budilafkenmapu.cl/elements/pages/portfolio/">Catálogo</a></li>
-                </ul>
-                <div class="copyright-footer">
-                    Budi Lafken Mapu Copyright 2023 © | Web creada por <strong>APweb.cl</strong>
-                </div>
-            </div>
+<footer>
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>Budi Lafken Mapu</h4>
+            <p>Turismo de base comunitaria · Respeto al patrimonio Lafkenche · Sostenibilidad y diálogo intercultural.</p>
         </div>
+        <div class="footer-col">
+            <h4>Enlaces de interés</h4>
+            <a href="#inicio">Inicio</a>
+            <a href="#reseña">Reseña</a>
+            <a href="#productos">Productos</a>
+            <a href="#acceso-catalogo">Catálogo Tour</a>
+            <a href="catalogo-tours.html" target="_blank"><i class="fas fa-external-link-alt"></i> Todos los Tours</a>
+        </div>
+        <div class="footer-col">
+            <h4>Políticas</h4>
+            <p><a href="#">Política de cancelación</a></p>
+            <p><a href="#">Simbolismo y protocolo</a></p>
+            <p><a href="#">Turismo responsable</a></p>
+        </div>
+    </div>
+    <div class="copyright">
+        © 2026 Budi Lafken Mapu · Comunidad Lafkenche. Mockup estructura navegación one-page + catálogo independiente.
     </div>
 </footer>
 
+<!-- SCRIPT para productos (10 cards con info representativa) -->
+<script>
+    // productos data
+    const productos = [
+        { nombre: "Navegación Ancestral", descripcion: "Recorrido en bote tradicional por el lago Budi, avistamiento de aves y relatos del Ngen Mapu.", imgLabel: "🌊 Lago Budi" },
+        { nombre: "Trekking Mirador Lafkenche", descripcion: "Caminata interpretativa hacia la colina sagrada, vistas panorámicas del humedal y el mar.", imgLabel: "⛰️ Mirador" },
+        { nombre: "Ceremonia del Rewe", descripcion: "Encuentro espiritual guiado por machi, conocimiento de medicina mapuche y agradecimiento a la tierra.", imgLabel: "🌿 Rewe ceremonial" },
+        { nombre: "Taller de Alfarería", descripcion: "Aprende técnicas de greda tradicional y crea tu propia pieza con diseño lafkenche.", imgLabel: "🏺 Alfarería" },
+        { nombre: "Gastronomía del Budi", descripcion: "Cocina típica: merkén, catutos, pescados del lago y tortillas de rescoldo.", imgLabel: "🍲 Cocina local" },
+        { nombre: "Avistamiento de Cisnes", descripcion: "Observación de cisnes de cuello negro, garzas y flamencos en humedal protegido.", imgLabel: "🦢 Avistamiento" },
+        { nombre: "Sendero de los Arrayanes", descripcion: "Bosque nativo con lengas, arrayanes y cascadas; fotografía de flora endémica.", imgLabel: "🌳 Arrayanes" },
+        { nombre: "Tejido en Lana", descripcion: "Taller de telar mapuche a cargo de artesanas, aprendiendo símbolos ancestrales.", imgLabel: "🧶 Telar" },
+        { nombre: "Paseo a Caballo", descripcion: "Cabalgata por dunas y orillas del lago, conexión con la naturaleza salvaje.", imgLabel: "🐎 Cabalgata" },
+        { nombre: "Noche de Cuentos", descripcion: "Velada junto al fogón con Epew (relatos) y observación de estrellas australes.", imgLabel: "✨ Fogón estrellas" }
+    ];
+
+    const gridContainer = document.getElementById('productosGrid');
+    if(gridContainer) {
+        productos.forEach(prod => {
+            const card = document.createElement('div');
+            card.className = 'producto-card';
+            card.innerHTML = `
+                <div class="producto-img"><span class="img-mockup-text"><i class="fas fa-camera"></i> ${prod.imgLabel}</span></div>
+                <h3>${prod.nombre}</h3>
+                <p>${prod.descripcion}</p>
+                <div style="margin-top: 16px;"><a href="catalogo-tours.html" class="btn-outline" style="padding:6px 20px; font-size:0.8rem;">Ver tour →</a></div>
+            `;
+            gridContainer.appendChild(card);
+        });
+    }
+
+    // Activar link active en scroll para el menú ancla
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    function updateActiveLink() {
+        let current = '';
+        const scrollPos = window.scrollY + 150;
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            if(scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                current = section.getAttribute('id');
+            }
+        });
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            const href = link.getAttribute('href').substring(1);
+            if(href === current) {
+                link.classList.add('active');
+            }
+        });
+    }
+    window.addEventListener('scroll', updateActiveLink);
+    window.addEventListener('load', updateActiveLink);
+    // smooth scroll para enlaces internos
+    document.querySelectorAll('.nav-links a[href^="#"], .footer-col a[href^="#"], .hero-buttons a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if(href && href.startsWith('#')) {
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if(target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+    });
+    // alerta de WhatsApp mockup (opcional)
+    const whatsBtn = document.querySelector('.info-contacto .btn-primary');
+    if(whatsBtn) {
+        whatsBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            alert("Enlace a WhatsApp comunitario (simulación mockup). Número real: +56987654321");
+        });
+    }
+</script>
 </body>
 </html>
